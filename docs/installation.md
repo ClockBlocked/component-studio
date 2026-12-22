@@ -28,10 +28,11 @@ Expected results:
 - `npm run build` writes `dist\extension\` and `dist\site\`. Build output:
   - `dist/site`: 7 files, 3 JS chunks, about 1.1 MB (warnings about chunk size and dynamic imports are expected).
   - `dist/extension`: `manifest.json`, `background.js`, `content.js`, `sidepanel.js`, `sidepanel.css`, `sidepanel.html`, `icons/icon16.png` … `icon128.png`.
-- `npm run verify:dist` prints `✓` checks and ends with `All dist verification checks passed.` It reports that the production URL is not configured yet and that the dev build is valid.
+- `npm run verify:dist` prints `✓` checks and ends with `All dist verification checks passed.` It checks the dev or production trust rules that match the current build.
 - `npm run package` writes:
   - `dist\packages\component-studio-extension-1.0.0-dev.zip`
   - `dist\packages\component-studio-site-1.0.0.zip`
+- `npm run package:prod` writes `dist\packages\component-studio-extension-1.0.0-prod.zip` and `component-studio-site-1.0.0.zip`, and replaces `dist\extension` with the production build.
 
 Clean-install check observed in this environment: `npm ci` exit 0; `npm run format:check`, `npm run lint` (0 errors, 48 warnings), and `npm test` (24 passed) all pass after the clean install.
 
@@ -39,14 +40,14 @@ Clean-install check observed in this environment: `npm ci` exit 0; `npm run form
 
 Edit `studio.config.json` only:
 
-| Field          | Current value                               | Notes                                                                                    |
-| -------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `projectName`  | `component-studio`                          | Display metadata.                                                                        |
-| `extensionId`  | `bgjnkamekcdfogedpngolkkaokcllina`          | Derived from `extension/extension-key.txt`. Must be 32 lowercase letters `a`–`p`.        |
-| `workspaceUrl` | `""`                                        | Production HTTPS GitHub Pages URL. Empty until you supply it.                            |
-| `basePath`     | `/component-studio/`                        | Repository subpath. Must match the production URL path, or `/` for a custom domain root. |
-| `devOrigins`   | localhost/127.0.0.1 on ports 5173 and 4173  | Development trust rules; never shipped in production.                                    |
-| `limits`       | capture/message/history/asset/import limits | See [test-results.md](test-results.md#limits-and-how-to-adjust-them).                    |
+| Field          | Current value                                      | Notes                                                                                    |
+| -------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `projectName`  | `component-studio`                                 | Display metadata.                                                                        |
+| `extensionId`  | `bgjnkamekcdfogedpngolkkaokcllina`                 | Derived from `extension/extension-key.txt`. Must be 32 lowercase letters `a`–`p`.        |
+| `workspaceUrl` | `https://clockblocked.github.io/component-studio/` | Production HTTPS GitHub Pages URL. Set to the live site.                                 |
+| `basePath`     | `/component-studio/`                               | Repository subpath. Must match the production URL path, or `/` for a custom domain root. |
+| `devOrigins`   | localhost/127.0.0.1 on ports 5173 and 4173         | Development trust rules; never shipped in production.                                    |
+| `limits`       | capture/message/history/asset/import limits        | See [test-results.md](test-results.md#limits-and-how-to-adjust-them).                    |
 
 `extension/extension-key.txt` holds `KEY=<base64 public key>`. It gives the unpacked extension the stable public ID above and is not a secret. `scripts/verify-dist.js` and `scripts/build-extension.js` read both files.
 
@@ -141,7 +142,26 @@ The automated version of these steps is in `tests/e2e/roundtrip.spec.js`.
 
 ## 10. GitHub Pages deployment
 
-Only `dist/site` is deployed. The extension ZIP stays separate. **No deployment was performed or authorized in this task.**
+Only `dist/site` is deployed. The extension ZIP stays separate.
+
+**Current deployment (2026-12-22):** the workspace is live at <https://clockblocked.github.io/component-studio/>. The source is in <https://github.com/ClockBlocked/component-studio> (`main`). Pages builds from the `gh-pages` branch (branch source, legacy builder) because GitHub Actions did not start: the check run reported `The job was not started because your account is locked due to a billing issue.` The page and its JS/CSS assets returned HTTP 200 on 2026-12-22.
+
+To update the live site after changing workspace code:
+
+```powershell
+npm run publish:site
+```
+
+This script builds `dist/site`, writes its contents (including `.nojekyll` and `404.html`) as a commit on the `gh-pages` branch, and force-pushes that branch to `origin`. It needs normal git credentials for GitHub (for example an askpass helper or `GITHUB_TOKEN`). Do not push `dist/site` to `main`.
+
+[`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) is kept for manual `workflow_dispatch` use only. Use it only after the account billing issue is resolved and **Settings → Pages → Source** is changed to **GitHub Actions**.
+
+Repository settings used for the live site:
+
+1. Public repository `component-studio`, `basePath` `/component-studio/` in `studio.config.json`, and Pages source **Deploy from a branch → `gh-pages` / `/ (root)`**.
+2. Push workspace changes with `npm run publish:site`. The Pages branch build starts automatically.
+
+General setup from scratch:
 
 Repository settings needed:
 
@@ -153,7 +173,7 @@ Repository settings needed:
 
 After the site is live, connect the production extension:
 
-1. Set `workspaceUrl` in `studio.config.json` to the exact HTTPS URL, including the base path, for example `https://<owner>.github.io/component-studio/`. It must be `https://`, contain no query/fragment/credentials, not be localhost, and its pathname must equal `basePath`.
+1. Set `workspaceUrl` in `studio.config.json` to the exact HTTPS URL, including the base path. It is already set to `https://clockblocked.github.io/component-studio/`. It must be `https://`, contain no query/fragment/credentials, not be localhost, and its pathname must equal `basePath`.
 2. Run:
 
 ```powershell

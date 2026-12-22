@@ -20,7 +20,7 @@ Run `npm run format` (Prettier), or `npx prettier --write <file>`. Generated fol
 ## Production packaging
 
 **`npm run package:prod` fails with "Production workspaceUrl is not configured"**
-Expected until you set it. Edit `studio.config.json`:
+Expected only when `workspaceUrl` is empty. This repository already sets it to the live Pages URL. For a different URL, edit `studio.config.json`:
 
 ```json
 "workspaceUrl": "https://<owner>.github.io/component-studio/",
@@ -31,6 +31,14 @@ Then run `npm run check:config`, `npm run build:extension:prod`, and `npm run pa
 
 **`basePath` mismatch error**
 The pathname of `workspaceUrl` must match `basePath`. For a repository named `my-tool`, set `"basePath": "/my-tool/"` and `"workspaceUrl": "https://<owner>.github.io/my-tool/"`. Rebuild the site and extension after changing it.
+
+## GitHub Pages deployment
+
+**The live site shows 404 or does not update**
+The live site at `https://clockblocked.github.io/component-studio/` is built from the `gh-pages` branch, not by GitHub Actions. After changing workspace code, run `npm run publish:site`. It builds `dist/site`, writes a commit to `gh-pages`, and pushes it. In **Settings → Pages**, the source must be **Deploy from a branch → `gh-pages` / `/ (root)`**.
+
+**Actions run fails with "your account is locked due to a billing issue"**
+This is an account-level GitHub billing lock, not a repository error. The branch deploy (`npm run publish:site`) does not use Actions and still works. The workflow file stays manual-only (`workflow_dispatch`) until the account issue is resolved.
 
 ## Extension loading and connection
 

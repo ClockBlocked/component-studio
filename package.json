@@ -12,6 +12,7 @@
     "build:extension": "node scripts/build-extension.js --mode=dev",
     "build:extension:prod": "node scripts/build-extension.js --mode=prod",
     "preview:site": "node scripts/serve.js --mode=site",
+    "publish:site": "node scripts/publish-site.js",
     "icons": "node scripts/make-icons.js",
     "check:config": "node scripts/check-config.js",
     "verify:dist": "node scripts/verify-dist.js",

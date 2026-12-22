@@ -11,6 +11,8 @@ npm run lint
 npm run verify:dist
 ```
 
+E2E tests need the development extension. `npm run package:prod` leaves a production build in `dist/extension`, so run `npm run build` before `npm run test:e2e`.
+
 `npm run test:e2e` runs `scripts/run-e2e.js`, which:
 
 1. requires `dist/site/index.html` and `dist/extension/manifest.json` (`npm run build` first);
@@ -90,7 +92,7 @@ The following acceptance items are implemented but not covered end-to-end here, 
 - T10 workspace at 320/768/1024/1440 px, narrow sidebar at minimum width, keyboard-only use, focus restoration, reduced motion, text enlargement, high zoom. Automated layout checks cover 1440 workspace, 390 phone preview width, and a narrow sidebar icon-only CSS rule; full matrix is manual.
 - T11 variation restore flow beyond checkpoint creation, backup restore through UI beyond project JSON re-import, two-tab conflict is automated.
 - T12 pixel screenshot comparison (jsdom/geometry/computed values are checked; `pixelmatch`/`pngjs` are installed but no visual snapshot baseline is checked in).
-- T13 serving `dist/site` beneath a non-root path is what every E2E run does (`/component-studio/`); route refresh and production origin rejection are verified manually with the Edge checklist because production config requires a real HTTPS origin and Edge.
+- T13 serving `dist/site` beneath a non-root path is what every E2E run does (`/component-studio/`). The live site at `https://clockblocked.github.io/component-studio/` was checked with `curl` (HTTP 200 for page, JS, CSS). Route refresh, production extension pairing, and origin rejection need manual checks in Edge (see the checklist).
 - T14 20 cycles are automated; listener counts/memory trends beyond residual DOM marker/overlay/session style counts are not instrumented.
 
 ## Adding tests

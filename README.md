@@ -4,6 +4,8 @@ Component Studio is a visual component inspector and CSS workspace. Pick one ele
 
 The workspace is a static web application. It needs no server process, database, paid API, account, or extension store listing. Local projects stay in the browser profile.
 
+Live workspace: <https://clockblocked.github.io/component-studio/>. Repository: <https://github.com/ClockBlocked/component-studio>.
+
 ## What you get
 
 | Path              | Purpose                                                                                                                                                 |
@@ -73,6 +75,7 @@ Full steps, GitHub Pages deployment, and verification are in [docs/installation.
 | `npm run build:extension:prod`            | Builds the production extension; requires a configured `workspaceUrl`.                                                                |
 | `npm run build:site`                      | Builds only the static workspace into `dist/site`.                                                                                    |
 | `npm run preview:site`                    | Serves `dist/site` and `fixtures/` statically on `http://127.0.0.1:4173/component-studio/`.                                           |
+| `npm run publish:site`                    | Builds `dist/site`, commits it to the `gh-pages` branch, and pushes it to `origin` (updates the live GitHub Pages site).              |
 | `npm run verify:dist`                     | Checks the built manifest paths, permissions, icons, site assets, no extension code in the site, and production configuration status. |
 | `npm run package`                         | Builds and writes deterministic dev ZIPs into `dist/packages/`.                                                                       |
 | `npm run package:prod`                    | Production packaging. Fails with a precise message until `workspaceUrl` is configured.                                                |
@@ -86,7 +89,7 @@ Full steps, GitHub Pages deployment, and verification are in [docs/installation.
 
 `studio.config.json` is the single configuration source for the workspace URL, allowed development origins, base path, and extension ID. `extension/extension-key.txt` holds the manifest public key that gives the unpacked extension the stable public ID `bgjnkamekcdfogedpngolkkaokcllina`. The key is public; it is not an authorization secret.
 
-`workspaceUrl` is intentionally empty in this repository because no production GitHub Pages URL was supplied. Development builds and tests work without it. `npm run package:prod` fails with a precise configuration message until you set it.
+`workspaceUrl` is set to the live GitHub Pages URL `https://clockblocked.github.io/component-studio/`, which matches `basePath: /component-studio/`. `npm run package:prod` and `npm run verify:dist` pass with the production build. Local E2E tests need the development extension, so run `npm run build` before `npm run test:e2e` if `dist/extension` currently holds the production build.
 
 ## Architecture in one paragraph
 
@@ -105,6 +108,6 @@ The content script owns inspection and reversible edits inside the authorized pa
 
 ## Status summary
 
-- Verified in Chromium: clean lockfile install, both builds, dist verification, dev packaging, production packaging failure message, 24 unit tests, 11 browser tests (extension + workspace + conversion + shadow DOM + large fixture + pairing), standalone export reopened without Studio, Tailwind/Preline conversion reports, 20 cleanup cycles, large-fixture timings.
-- Not verified: Microsoft Edge Canary on Windows 11 (unavailable here), production GitHub Pages deployment (no URL or authorization), and the manual items marked **UNVERIFIED** in the requirement checklist.
-- No commits, pushes, or deployments were made. The working branch is `freebuff/94459b3596d1ec9601e70f6e`; base commits are `2aedf04` and `8539263`.
+- Verified in Chromium: clean lockfile install, both builds, dist verification, dev and production packaging, 24 unit tests, 11 browser tests (extension + workspace + conversion + shadow DOM + large fixture + pairing), standalone export reopened without Studio, Tailwind/Preline conversion reports, 20 cleanup cycles, large-fixture timings.
+- Deployed: the source is pushed to `https://github.com/ClockBlocked/component-studio` (`main`, 105 files). The workspace is live at `https://clockblocked.github.io/component-studio/`, served from the `gh-pages` branch. On 2026-12-22 the page, JS, and CSS assets returned HTTP 200. GitHub Actions did not start (account billing lock), so Pages uses the branch builder, not the workflow.
+- Not verified: Microsoft Edge Canary on Windows 11 (unavailable here), connecting the production extension to the live site in Edge, and the manual items marked **UNVERIFIED** in the requirement checklist.

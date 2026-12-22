@@ -7,7 +7,7 @@ Record:
 - Windows version: `winver`
 - Edge Canary version: `edge://version`
 - Extension build: `npm run build` output and `dist\extension\manifest.json` version
-- Workspace URL used (dev `http://127.0.0.1:4173/component-studio/` or production)
+- Workspace URL used (dev `http://127.0.0.1:4173/component-studio/` or production `https://clockblocked.github.io/component-studio/`)
 
 ## A. Load and open
 
@@ -141,7 +141,7 @@ On `music-rows.html` row 2:
 ## M. Hosting and production (T13)
 
 - [ ] `dist/site` served under `/component-studio/` (dev/preview server or a nested static server): root loads, assets/fonts/dynamic editor chunk load, hash routes `#/library`, `#/project/<id>`, `#/settings` refresh correctly.
-- [ ] Deploy to GitHub Pages (only with authorization) or a local nested path. Set `workspaceUrl` + matching `basePath`; `npm run package:prod` succeeds; `manifest.json` `externally_connectable.matches` contains only the HTTPS workspace path and no dev origins/fixture permissions; `host_permissions` is absent.
+- [x] Production site deployed at `https://clockblocked.github.io/component-studio/` from the `gh-pages` branch; `curl` returned HTTP 200 for the page, JS, and CSS on 2026-12-22. `workspaceUrl` + matching `basePath` set; `npm run package:prod` and `npm run verify:dist` succeed; `manifest.json` `externally_connectable.matches` contains only `https://clockblocked.github.io/component-studio/*` and no dev origins/fixture permissions; `host_permissions` is absent. (Checked outside Edge, not on this checklist run.)
 - [ ] Production workspace connects in Edge; another origin is rejected.
 - [ ] Workspace UI and extension version on the deployed URL are the ones you built (no stale cache).
 

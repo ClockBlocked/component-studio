@@ -2,10 +2,14 @@ name: Deploy workspace to GitHub Pages
 
 # Publishes only the static workspace build (dist/site). The extension is not
 # deployed here; package it with `npm run package:prod` in a local release job.
+#
+# NOTE: This workflow is optional and manual only. The live Pages site is built
+# from the `gh-pages` branch (see `npm run publish:site`) because GitHub Actions
+# did not start when this repository was first pushed (account billing lock).
+# Use this workflow only after that is resolved and Settings -> Pages -> Source
+# is set to GitHub Actions.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
