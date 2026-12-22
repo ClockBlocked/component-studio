@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preline-style dropdown fixture · Component Studio</title>
+    <link rel="stylesheet" href="assets/preline.css" />
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        padding: 40px;
+        align-items: flex-start;
+      }
+      .fixture-note {
+        max-width: 320px;
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.55;
+      }
+      .fixture-note code {
+        background: #e2e8f0;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      main {
+        min-height: 220px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hs-dropdown relative inline-flex" data-hs-dropdown>
+        <button
+          id="hs-dropdown-btn"
+          type="button"
+          class="hs-dropdown-toggle inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-slate-900/5 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="hs-dropdown-menu"
+        >
+          Options
+          <svg class="hs-dropdown-arrow h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div
+          id="hs-dropdown-menu"
+          class="hs-dropdown-menu hidden absolute left-0 top-full z-10 mt-2 w-48 rounded-lg bg-white p-2 shadow-lg ring-1 ring-slate-900/5"
+          role="menu"
+          aria-labelledby="hs-dropdown-btn"
+        >
+          <a
+            href="#rename"
+            class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:bg-slate-100"
+            role="menuitem"
+            data-action="rename"
+            >Rename</a
+          >
+          <a
+            href="#duplicate"
+            class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:bg-slate-100"
+            role="menuitem"
+            data-action="duplicate"
+            >Duplicate</a
+          >
+          <a
+            href="#archive"
+            class="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:bg-slate-100"
+            role="menuitem"
+            data-action="archive"
+            >Archive</a
+          >
+          <button
+            type="button"
+            class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-rose-600 transition hover:bg-rose-50 focus:outline-none focus:bg-slate-100"
+            role="menuitem"
+            data-action="delete"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+      <p id="dropdown-status" aria-live="polite" style="margin-top: 20px; font-size: 13px; color: #475569">Menu is closed.</p>
+    </main>
+
+    <p class="fixture-note">
+      Fixture for requirement 13. This dropdown mimics Preline UI: compiled Tailwind classes plus a small local script that toggles <code>.open</code> and
+      <code>.hidden</code>, updates <code>aria-expanded</code>, closes on outside click and Escape, and moves focus with Arrow keys. Open the menu to inspect
+      its open state; select <code>[data-hs-dropdown]</code> and convert it. The conversion must keep closed/open styling and report that the JavaScript,
+      keyboard handling, and focus management are not converted.
+    </p>
+
+    <script>
+      (function () {
+        var root = document.querySelector("[data-hs-dropdown]");
+        var button = root.querySelector(".hs-dropdown-toggle");
+        var menu = root.querySelector(".hs-dropdown-menu");
+        var status = document.getElementById("dropdown-status");
+        window.__prelineFixture = { opens: 0, lastAction: null, scriptSource: "preline-style-local" };
+
+        function items() {
+          return Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+        }
+
+        function setOpen(open, focusFirst) {
+          root.classList.toggle("open", open);
+          root.dataset.open = open ? "true" : "false";
+          button.setAttribute("aria-expanded", String(open));
+          menu.classList.toggle("hidden", !open);
+          status.textContent = open ? "Menu is open." : "Menu is closed.";
+          if (open) {
+            window.__prelineFixture.opens += 1;
+            if (focusFirst) items()[0].focus();
+          }
+        }
+
+        button.addEventListener("click", function () {
+          setOpen(!root.classList.contains("open"), false);
+        });
+
+        button.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setOpen(true, true);
+          } else if (event.key === "Escape") {
+            setOpen(false, false);
+          }
+        });
+
+        menu.addEventListener("keydown", function (event) {
+          var list = items();
+          var index = list.indexOf(document.activeElement);
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            list[(index + 1) % list.length].focus();
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            list[(index - 1 + list.length) % list.length].focus();
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false, false);
+            button.focus();
+          } else if (event.key === "Tab") {
+            setOpen(false, false);
+          }
+        });
+
+        menu.addEventListener("click", function (event) {
+          var item = event.target.closest('[role="menuitem"]');
+          if (!item) return;
+          if (item.dataset.action === "rename" || item.dataset.action === "duplicate" || item.dataset.action === "archive") event.preventDefault();
+          window.__prelineFixture.lastAction = item.dataset.action;
+          status.textContent = "Selected: " + item.dataset.action;
+          setOpen(false, false);
+          button.focus();
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!root.contains(event.target)) setOpen(false, false);
+        });
+      })();
+    </script>
+  </body>
+</html>

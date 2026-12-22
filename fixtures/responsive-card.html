@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive card fixture · Component Studio</title>
+    <style>
+      :root {
+        --brand: #6d4cff;
+        --brand-dark: #4a2fd6;
+        --surface: #ffffff;
+        --ink: #1b1d30;
+        --muted: #646a80;
+        --line: #e0e3f0;
+        --radius: 18px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px 16px 48px;
+        background: #f2f4fb;
+        color: var(--ink);
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      }
+      .stage {
+        max-width: 880px;
+        margin: 0 auto;
+        container-type: inline-size;
+      }
+      .fixture-hint {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+      .fixture-hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      .pricing-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 14px 36px rgba(35, 30, 90, 0.09);
+        outline: none;
+        transition:
+          box-shadow 180ms ease,
+          transform 180ms ease,
+          border-color 180ms ease;
+      }
+      .pricing-card::before {
+        content: "Featured";
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #ede9ff;
+        color: #4a2fd6;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .pricing-card:hover {
+        border-color: #c7c1f5;
+        box-shadow: 0 18px 44px rgba(35, 30, 90, 0.14);
+        transform: translateY(-2px);
+      }
+      .pricing-card:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 3px;
+      }
+
+      .plan-eyebrow {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand-dark);
+      }
+      .plan-title {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      .plan-price {
+        margin: 10px 0 6px;
+        font-size: 40px;
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .plan-price span {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .plan-summary {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      .feature-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        align-content: start;
+      }
+      .feature-grid li {
+        position: relative;
+        padding: 10px 10px 10px 30px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fafbff;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .feature-grid li::before {
+        content: "✓";
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-grid;
+        place-items: center;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #e4f7ee;
+        color: #15704a;
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .plan-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 4px;
+      }
+      .plan-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: #f1f3fa;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 150ms ease,
+          box-shadow 150ms ease,
+          transform 120ms ease;
+      }
+      .plan-btn:hover {
+        background: #e7eaf6;
+      }
+      .plan-btn:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .plan-btn:active {
+        transform: translateY(1px);
+      }
+      .plan-btn-primary {
+        background: var(--brand);
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(109, 76, 255, 0.3);
+      }
+      .plan-btn-primary:hover {
+        background: var(--brand-dark);
+        box-shadow: 0 6px 18px rgba(109, 76, 255, 0.38);
+      }
+
+      .plan-detail {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 640px) {
+        .pricing-card {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 20px 16px;
+          gap: 14px;
+        }
+        .plan-price {
+          font-size: 34px;
+        }
+        .feature-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .plan-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .pricing-card::before {
+          top: 14px;
+          right: 14px;
+        }
+      }
+
+      @container (min-width: 720px) {
+        .plan-actions {
+          justify-content: flex-end;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pricing-card,
+        .plan-btn {
+          transition: none;
+        }
+        .pricing-card:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <p class="fixture-hint">
+        Responsive card fixture with CSS variables, a <code>::before</code> badge, a feature grid, media query at 640px, container query, pseudo-class states,
+        and reduced-motion handling. In Studio, test it at 390px, 768px, and 1440px, and with an independent container width below 720px.
+      </p>
+
+      <article class="pricing-card" id="team-plan" tabindex="0" aria-labelledby="plan-title">
+        <div class="plan-intro">
+          <p class="plan-eyebrow">Team plan</p>
+          <h2 class="plan-title" id="plan-title">Everything a small studio needs</h2>
+          <p class="plan-price">$24<span>/month</span></p>
+          <p class="plan-summary">Unlimited local projects, visual editing, responsive previews, and clean exports that run without the tool.</p>
+        </div>
+        <ul class="feature-grid">
+          <li>Unlimited components</li>
+          <li>Visual CSS controls</li>
+          <li>Tailwind conversion</li>
+          <li>Static exports</li>
+          <li>Variations &amp; checkpoints</li>
+          <li>Local-first storage</li>
+        </ul>
+        <div class="plan-actions">
+          <button type="button" class="plan-btn plan-btn-primary" id="start-trial">Start 14-day trial</button>
+          <a class="plan-btn" href="#compare">Compare plans</a>
+        </div>
+        <p class="plan-detail">No card required on this fixture. Button clicks are counted in <code>window.__responsiveCardFixture</code>.</p>
+      </article>
+    </div>
+
+    <script>
+      window.__responsiveCardFixture = { trialStarts: 0 };
+      document.getElementById("start-trial").addEventListener("click", function () {
+        window.__responsiveCardFixture.trialStarts += 1;
+      });
+    </script>
+  </body>
+</html>

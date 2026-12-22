@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy and sanitization fixture · Component Studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 28px 16px 48px;
+        background: #f4f5fb;
+        color: #1b1d30;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .hint {
+        margin: 0;
+        color: #646a80;
+        font-size: 12.5px;
+      }
+      .hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .account-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+        border: 1px solid #dfe3f0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(35, 30, 90, 0.07);
+      }
+      .account-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ede9ff;
+        padding: 6px;
+      }
+      .account-head h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .account-head p {
+        margin: 2px 0 0;
+        color: #646a80;
+        font-size: 12.5px;
+      }
+      .profile-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .profile-form label {
+        font-size: 12px;
+        font-weight: 650;
+        color: #3c4259;
+      }
+      .profile-form input[type="text"],
+      .profile-form input[type="password"] {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #dfe3f0;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 13px;
+        background: #fff;
+        color: #1b1d30;
+      }
+      .profile-form input:focus-visible {
+        outline: 2px solid #6d4cff;
+        outline-offset: 1px;
+      }
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .button {
+        padding: 8px 14px;
+        border: 1px solid #d6daea;
+        border-radius: 9px;
+        background: #fff;
+        color: #1b1d30;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .button.primary {
+        background: #6d4cff;
+        border-color: #6d4cff;
+        color: #fff;
+      }
+      .button[aria-pressed="true"] {
+        background: #fff0f4;
+        border-color: #f2b8c6;
+        color: #b02a4a;
+      }
+      .unsafe-link {
+        color: #b02a4a;
+        font-size: 12px;
+      }
+      .embedded {
+        width: 100%;
+        height: 70px;
+        border: 1px dashed #c8cde4;
+        border-radius: 10px;
+        background: #fafbff;
+      }
+      .note {
+        font-size: 11.5px;
+        color: #7a8199;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Privacy and sanitization fixture</h1>
+        <p class="hint">
+          This card intentionally contains private form values, a password, a hidden token, an inline event handler, a script, an embedded frame, an executable
+          link, tracking data attributes, an external image, and a pre-existing <code>data-cs-node</code> marker. Approve a capture and inspect the preview and
+          exported files: private values and executable content must be excluded, and the site-owned marker must survive cleanup.
+        </p>
+      </header>
+
+      <section class="account-card" id="account-card" data-cs-node="site-owned-marker" data-user-id="8472" data-tracking-id="trk-9f3a">
+        <div class="account-head">
+          <img class="avatar" src="assets/logo.svg" alt="Account avatar" width="46" height="46" />
+          <div>
+            <h2>Account settings</h2>
+            <p>Signed in as Private User Name (fixture).</p>
+          </div>
+        </div>
+        <form class="profile-form" id="profile-form" action="/account/save" method="post" autocomplete="off">
+          <div>
+            <label for="display-name">Display name</label>
+            <input id="display-name" name="displayName" type="text" value="Private User Name" data-user-id="8472" autocomplete="off" />
+          </div>
+          <div>
+            <label for="api-token">API token</label>
+            <input id="api-token" name="apiToken" type="password" value="super-secret-token-123" autocomplete="off" />
+          </div>
+          <input type="hidden" name="csrf" value="hidden-csrf-value" />
+          <div class="button-row">
+            <button type="submit" class="button primary" id="save-profile" onclick="window.__privacyFixture.submitted = true">Save profile</button>
+            <button type="button" class="button" id="favorite-profile" aria-pressed="false" aria-label="Favorite account">Favorite</button>
+          </div>
+        </form>
+        <a class="unsafe-link" href="javascript:alert('must not survive')">Unsafe executable link</a>
+        <iframe class="embedded" src="assets/frame.html" title="Embedded frame that must be stripped"></iframe>
+        <p class="note">Fixture script also stores a secret string: <code>page-script-secret</code>.</p>
+      </section>
+    </div>
+
+    <script>
+      window.__privacyFixture = { submitted: false, favoriteClicks: 0, scriptSecret: "page-script-secret" };
+      document.getElementById("profile-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+      document.getElementById("favorite-profile").addEventListener("click", function (event) {
+        var button = event.currentTarget;
+        button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        window.__privacyFixture.favoriteClicks += 1;
+      });
+    </script>
+  </body>
+</html>

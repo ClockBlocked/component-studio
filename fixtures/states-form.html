@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>States and animation fixture · Component Studio</title>
+    <style>
+      :root {
+        --brand: #6d4cff;
+        --brand-dark: #4a2fd6;
+        --ink: #1b1d30;
+        --muted: #646a80;
+        --line: #dfe3f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 30px 18px 48px;
+        background: #f4f5fb;
+        color: var(--ink);
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .demo-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 28px rgba(35, 30, 90, 0.07);
+      }
+      .demo-title {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .action-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid #d9ddf0;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 650;
+        cursor: pointer;
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease,
+          transform 120ms ease;
+      }
+      .action-btn::after {
+        content: "→";
+        opacity: 0.55;
+        transition:
+          transform 160ms ease,
+          opacity 160ms ease;
+      }
+      .action-btn:hover:not(:disabled) {
+        border-color: #b9c0e8;
+        background: #f7f6ff;
+        box-shadow: 0 4px 12px rgba(60, 50, 150, 0.1);
+      }
+      .action-btn:hover:not(:disabled)::after {
+        transform: translateX(3px);
+        opacity: 1;
+      }
+      .action-btn:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .action-btn:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: 0 1px 3px rgba(60, 50, 150, 0.12);
+      }
+      .action-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+      .action-btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(109, 76, 255, 0.3);
+      }
+      .action-btn.primary:hover:not(:disabled) {
+        background: var(--brand-dark);
+        border-color: var(--brand-dark);
+      }
+      .action-btn[aria-pressed="true"] {
+        background: #e9f7f0;
+        border-color: #9ed9bd;
+        color: #14613f;
+      }
+
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .toggle input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .toggle .track {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        border-radius: 999px;
+        background: #cdd2e4;
+        transition: background-color 160ms ease;
+      }
+      .toggle .track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(20, 20, 50, 0.3);
+        transition: transform 160ms ease;
+      }
+      .toggle input:checked + .track {
+        background: var(--brand);
+      }
+      .toggle input:checked + .track::after {
+        transform: translateX(16px);
+      }
+      .toggle input:focus-visible + .track {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        max-width: 320px;
+      }
+      .field label {
+        font-size: 12px;
+        font-weight: 650;
+        color: #3c4259;
+      }
+      .field input {
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(109, 76, 255, 0.18);
+      }
+      .field:focus-within label {
+        color: var(--brand-dark);
+      }
+      .inline-link {
+        color: var(--brand-dark);
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+        border-radius: 4px;
+      }
+      .inline-link:hover {
+        color: #2f1f9a;
+      }
+      .inline-link:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .inline-link:active {
+        color: #1c1366;
+      }
+
+      .pulse-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e9f7f0;
+        color: #14613f;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        animation: pulse 1400ms ease-in-out infinite;
+      }
+      .pulse-badge::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1a9a63;
+      }
+      .spinner {
+        width: 22px;
+        height: 22px;
+        border: 3px solid #ddd8fb;
+        border-top-color: var(--brand);
+        border-radius: 50%;
+        animation-name: spin;
+        animation-duration: 900ms;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        animation-direction: normal;
+        animation-fill-mode: none;
+        animation-play-state: running;
+      }
+      .fade-chip {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #fff3d6;
+        color: #7c5100;
+        font-size: 12px;
+        font-weight: 650;
+        animation-name: fade-slide;
+        animation-duration: 700ms;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+        animation-delay: 120ms;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-fill-mode: both;
+        animation-play-state: running;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(26, 154, 99, 0.25);
+        }
+        50% {
+          transform: scale(1.04);
+          box-shadow: 0 0 0 6px rgba(26, 154, 99, 0);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fade-slide {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-badge,
+        .spinner,
+        .fade-chip {
+          animation: none;
+        }
+        .action-btn,
+        .action-btn::after,
+        .toggle .track,
+        .toggle .track::after {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>States, transitions, and animation</h1>
+        <p class="hint">
+          Controlled fixture for interactive states and timing. Test state simulation on the buttons and form controls, then add or edit transitions, keyframes,
+          and timeline playback in Studio.
+        </p>
+      </header>
+
+      <section class="demo-card" aria-labelledby="buttons-title">
+        <h2 class="demo-title" id="buttons-title">Buttons</h2>
+        <div class="row">
+          <button type="button" class="action-btn primary" id="save-btn">Save changes</button>
+          <button type="button" class="action-btn" id="draft-btn" aria-pressed="false">Pin draft</button>
+          <button type="button" class="action-btn" disabled>Unavailable</button>
+        </div>
+      </section>
+
+      <section class="demo-card stack" aria-labelledby="form-title">
+        <h2 class="demo-title" id="form-title" style="margin: 0">Form controls</h2>
+        <label class="toggle">
+          <input type="checkbox" id="notify-toggle" checked />
+          <span class="track" aria-hidden="true"></span>
+          <span>Notify me about changes</span>
+        </label>
+        <div class="field">
+          <label for="email-input">Email address</label>
+          <input id="email-input" type="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div><a class="inline-link" href="#docs">Read the component guide</a></div>
+      </section>
+
+      <section class="demo-card" aria-labelledby="anim-title">
+        <h2 class="demo-title" id="anim-title">Animation and timeline</h2>
+        <div class="row">
+          <span class="pulse-badge" id="pulse-badge">Live</span>
+          <span class="spinner" id="spinner" role="status" aria-label="Loading example"></span>
+          <span class="fade-chip" id="fade-chip">Fade and slide in</span>
+        </div>
+        <p class="hint" style="margin-top: 12px">
+          The spinner uses longhand animation properties; the fade chip has delay and fill-mode; the pulse badge uses a shorthand. Pause, slow to ×0.25, scrub
+          the timeline, and compare with the original in Studio.
+        </p>
+      </section>
+
+      <p class="hint">Page script counts clicks in <code>window.__statesFixture</code>. Toggle the Pin draft button to observe <code>aria-pressed</code>.</p>
+    </div>
+
+    <script>
+      (function () {
+        var state = { saves: 0, draftPins: 0 };
+        window.__statesFixture = state;
+        document.getElementById("save-btn").addEventListener("click", function () {
+          state.saves += 1;
+        });
+        document.getElementById("draft-btn").addEventListener("click", function (event) {
+          var button = event.currentTarget;
+          var pressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", pressed ? "false" : "true");
+          state.draftPins += 1;
+        });
+      })();
+    </script>
+  </body>
+</html>

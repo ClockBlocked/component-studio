@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Large fixture · Component Studio</title>
+    <style>
+      :root {
+        --row-gap: 10px;
+        --radius: 10px;
+        --accent: #6d4cff;
+        --muted: #646a80;
+        --line: #e0e3f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px 14px 48px;
+        background: #f4f5fb;
+        color: #1b1d30;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      header {
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 12px 0 16px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .stats output {
+        color: #1b1d30;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .catalog {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .catalog-row {
+        display: flex;
+        align-items: center;
+        gap: var(--row-gap);
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        background: #fff;
+        font-size: 12.5px;
+        transition:
+          background-color 120ms ease,
+          box-shadow 120ms ease;
+      }
+      .catalog-row:hover {
+        background: #f7f6ff;
+        box-shadow: 0 3px 10px rgba(40, 32, 120, 0.09);
+      }
+      .catalog-row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .catalog-row .index {
+        flex: 0 0 auto;
+        width: 42px;
+        color: #8a90a6;
+        font-variant-numeric: tabular-nums;
+      }
+      .catalog-row .swatch {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: linear-gradient(145deg, #ece8ff, #cfc5fb);
+      }
+      .catalog-row .name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      .catalog-row .tag {
+        flex: 0 0 auto;
+        padding: 2px 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 10.5px;
+      }
+      .catalog-row .metric {
+        flex: 0 0 auto;
+        width: 64px;
+        text-align: right;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 520px) {
+        .catalog-row .tag {
+          display: none;
+        }
+        .catalog-row .index {
+          width: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Large catalog fixture</h1>
+        <p class="hint">
+          Generated locally by page JavaScript: <code>window.__largeFixture</code> holds the row count. Use it to benchmark picking, capture, conversion, and
+          repeated sessions. The page contains thousands of elements; selection must stay responsive and should not require capturing the whole page.
+        </p>
+      </header>
+      <div class="stats" aria-live="polite">
+        <span>Rows: <output id="row-count">0</output></span>
+        <span>Elements: <output id="element-count">0</output></span>
+        <span>Generated in: <output id="generated-ms">0</output> ms</span>
+        <span>Target row for tests: <code>data-row-index="600"</code></span>
+      </div>
+      <div class="catalog" id="catalog" role="list" aria-label="Large generated catalog"></div>
+    </div>
+
+    <script>
+      (function () {
+        var ROW_COUNT = 1200;
+        var started = performance.now();
+        var catalog = document.getElementById("catalog");
+        var fragment = document.createDocumentFragment();
+        var tags = ["Design", "Motion", "Layout", "Color", "Type", "Export", "State", "A11y"];
+        for (var i = 0; i < ROW_COUNT; i += 1) {
+          var row = document.createElement("div");
+          row.className = "catalog-row";
+          row.setAttribute("role", "listitem");
+          row.setAttribute("tabindex", i === 600 ? "0" : "-1");
+          row.setAttribute("data-row-index", String(i));
+          var index = document.createElement("span");
+          index.className = "index";
+          index.textContent = String(i + 1).padStart(4, "0");
+          var swatch = document.createElement("span");
+          swatch.className = "swatch";
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = "Catalog item " + (i + 1) + " · " + tags[i % tags.length] + " sample with a moderately long name";
+          var tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = tags[i % tags.length];
+          var metric = document.createElement("span");
+          metric.className = "metric";
+          metric.textContent = ((i * 37) % 900) + 100 + " KB";
+          row.append(index, swatch, name, tag, metric);
+          fragment.appendChild(row);
+        }
+        catalog.appendChild(fragment);
+        var elapsed = Math.max(1, Math.round(performance.now() - started));
+        window.__largeFixture = {
+          rows: ROW_COUNT,
+          elements: catalog.querySelectorAll("*").length + catalog.children.length + 14,
+          generatedMs: elapsed,
+          targetIndex: 600,
+          targetRow: catalog.querySelector('[data-row-index="600"]'),
+        };
+        document.getElementById("row-count").textContent = String(ROW_COUNT);
+        document.getElementById("element-count").textContent = String(document.querySelectorAll("*").length);
+        document.getElementById("generated-ms").textContent = String(elapsed);
+        catalog.addEventListener("click", function (event) {
+          var row = event.target.closest(".catalog-row");
+          if (row) row.style.background = "#f1edff";
+        });
+      })();
+    </script>
+  </body>
+</html>

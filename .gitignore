@@ -1,0 +1,12 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+coverage/
+tests/e2e/artifacts/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+extension/generated.config.json

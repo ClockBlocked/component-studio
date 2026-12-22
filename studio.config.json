@@ -1,0 +1,18 @@
+{
+  "projectName": "component-studio",
+  "extensionId": "bgjnkamekcdfogedpngolkkaokcllina",
+  "workspaceUrl": "https://clockblocked.github.io/component-studio/",
+  "basePath": "/component-studio/",
+  "devOrigins": ["http://localhost:5173", "http://127.0.0.1:5173", "http://127.0.0.1:4173"],
+  "limits": {
+    "maxCaptureBytes": 2000000,
+    "maxSnapshotNodes": 4000,
+    "maxRules": 1800,
+    "maxMessageBytes": 2200000,
+    "maxHistory": 80,
+    "maxAssetBytes": 524288,
+    "maxImportBytes": 15728640,
+    "maxImportFiles": 200,
+    "pendingTransferMs": 300000
+  }
+}

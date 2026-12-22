@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music rows fixture · Component Studio</title>
+    <style>
+      :root {
+        --page-bg: #f3f4fa;
+        --surface: #ffffff;
+        --ink: #171827;
+        --muted: #666b7d;
+        --accent: #6d5cff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px 16px 48px;
+        background: var(--page-bg);
+        color: var(--ink);
+        font-family:
+          "Segoe UI Variable",
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .playlist-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .playlist-head h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      .playlist-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .fixture-hint {
+        margin: 0 0 18px;
+        padding: 10px 12px;
+        border: 1px dashed #b9bde0;
+        border-radius: 10px;
+        background: #fbfbff;
+        color: #4f5470;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .music-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .music-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid #dfe2f0;
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        background: var(--surface);
+        cursor: pointer;
+        transition:
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+        outline: none;
+      }
+      .music-row:hover {
+        background-color: #f7f5ff;
+        box-shadow: 0 6px 18px rgba(45, 34, 120, 0.1);
+      }
+      .music-row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .music-row.is-playing {
+        background-color: #f1edff;
+        border-left-color: #3f2fd1;
+      }
+      .music-row.is-playing .track-title {
+        color: #3f2fd1;
+      }
+
+      .favorite {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid #e1e4f0;
+        border-radius: 50%;
+        background: #fff;
+        color: #8a8fa6;
+        cursor: pointer;
+        transition:
+          color 140ms ease,
+          background-color 140ms ease,
+          border-color 140ms ease;
+      }
+      .favorite:hover {
+        color: #e04a6c;
+        border-color: #f2b8c6;
+        background: #fff5f8;
+      }
+      .favorite:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .favorite[aria-pressed="true"] {
+        color: #e04a6c;
+        border-color: #f2b8c6;
+        background: #fff0f4;
+      }
+      .favorite svg {
+        width: 17px;
+        height: 17px;
+      }
+      .favorite[aria-pressed="true"] svg {
+        fill: currentColor;
+      }
+
+      .track-number {
+        flex: 0 0 auto;
+        width: 18px;
+        color: #8a8fa6;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+      .track-art {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #ece8ff, #d7cffc);
+        color: #4636a8;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .track-meta {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .track-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: inherit;
+      }
+      .track-artist {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .track-duration {
+        flex: 0 0 auto;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .play-state {
+        flex: 0 0 auto;
+        min-width: 46px;
+        text-align: right;
+        font-size: 11px;
+        font-weight: 650;
+        color: #8a8fa6;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .music-row.is-playing .play-state {
+        color: #4b31c9;
+      }
+
+      .playlist-foot {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .playlist-foot output {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .fixture-note {
+        margin-top: 26px;
+        padding-top: 14px;
+        border-top: 1px solid #dfe2f0;
+        color: #4f5470;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .fixture-note code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 16px 10px 32px;
+        }
+        .music-row {
+          padding: 10px 10px;
+          gap: 10px;
+        }
+        .track-art {
+          width: 40px;
+          height: 40px;
+          font-size: 13px;
+        }
+        .play-state {
+          display: none;
+        }
+        .playlist-foot {
+          margin-top: 12px;
+        }
+        .fixture-note {
+          margin-top: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="playlist-head">
+        <div>
+          <h1>Focus playlist</h1>
+          <p>Local fixture with three identical rows. Double-click a row to play or pause; click the heart to favorite.</p>
+        </div>
+      </header>
+      <p class="fixture-hint">
+        Component Studio test fixture: pick <strong>only the second row</strong>. Change its gap from 12px to 18px, its radius from 8px to 16px, and its left
+        border accent color. Row one and row three must stay unchanged.
+      </p>
+
+      <ul class="music-list" id="music-list" aria-label="Focus playlist tracks">
+        <li class="music-row" data-track-id="track-1" tabindex="0">
+          <button class="favorite" type="button" aria-label="Favorite Glass Harbour" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20.5l-1.4-1.3C5.4 14.4 2 11.3 2 7.5A4.5 4.5 0 0 1 6.5 3c1.9 0 3.7.9 4.9 2.4A6.1 6.1 0 0 1 16.3 3 4.5 4.5 0 0 1 21 7.5c0 3.8-3.4 6.9-8.6 11.7L12 20.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="track-number">1</span>
+          <span class="track-art" aria-hidden="true">GH</span>
+          <div class="track-meta">
+            <h3 class="track-title">Glass Harbour</h3>
+            <p class="track-artist">Lumen Coast · Still Water</p>
+          </div>
+          <span class="track-duration">3:42</span>
+          <span class="play-state">Paused</span>
+        </li>
+        <li class="music-row" data-track-id="track-2" tabindex="0">
+          <button class="favorite" type="button" aria-label="Favorite Paper Lanterns" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20.5l-1.4-1.3C5.4 14.4 2 11.3 2 7.5A4.5 4.5 0 0 1 6.5 3c1.9 0 3.7.9 4.9 2.4A6.1 6.1 0 0 1 16.3 3 4.5 4.5 0 0 1 21 7.5c0 3.8-3.4 6.9-8.6 11.7L12 20.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="track-number">2</span>
+          <span class="track-art" aria-hidden="true">PL</span>
+          <div class="track-meta">
+            <h3 class="track-title">Paper Lanterns</h3>
+            <p class="track-artist">Mina Vale · Afterglow</p>
+          </div>
+          <span class="track-duration">4:08</span>
+          <span class="play-state">Paused</span>
+        </li>
+        <li class="music-row" data-track-id="track-3" tabindex="0">
+          <button class="favorite" type="button" aria-label="Favorite Copper Sky" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20.5l-1.4-1.3C5.4 14.4 2 11.3 2 7.5A4.5 4.5 0 0 1 6.5 3c1.9 0 3.7.9 4.9 2.4A6.1 6.1 0 0 1 16.3 3 4.5 4.5 0 0 1 21 7.5c0 3.8-3.4 6.9-8.6 11.7L12 20.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="track-number">3</span>
+          <span class="track-art" aria-hidden="true">CS</span>
+          <div class="track-meta">
+            <h3 class="track-title">Copper Sky</h3>
+            <p class="track-artist">Lumen Coast · Still Water</p>
+          </div>
+          <span class="track-duration">3:19</span>
+          <span class="play-state">Paused</span>
+        </li>
+      </ul>
+
+      <div class="playlist-foot">
+        <span>Double-click plays: <output id="play-count">0</output></span>
+        <span>Favorite clicks: <output id="favorite-count">0</output></span>
+        <span>Last action: <output id="last-action">none</output></span>
+      </div>
+
+      <p class="fixture-note">
+        The rows are intentionally identical: same tag, classes, attributes, and structure; only <code>data-track-id</code>, text, and SVG initials differ.
+        Selection must target one specific row element, not every <code>.music-row</code>. The page script attaches its handlers with
+        <code>addEventListener</code>; Component Studio must never rebuild the row DOM. <code>window.__musicFixture</code> exposes counters for tests.
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        var state = { plays: 0, favorites: 0, lastPlayed: null, lastAction: "none" };
+        window.__musicFixture = state;
+        var playCount = document.getElementById("play-count");
+        var favoriteCount = document.getElementById("favorite-count");
+        var lastAction = document.getElementById("last-action");
+
+        function updateCounters() {
+          playCount.textContent = String(state.plays);
+          favoriteCount.textContent = String(state.favorites);
+          lastAction.textContent = state.lastAction;
+        }
+
+        document.querySelectorAll(".music-row").forEach(function (row) {
+          var trackId = row.getAttribute("data-track-id");
+          row.addEventListener("dblclick", function (event) {
+            if (event.target.closest(".favorite")) return;
+            var playing = row.classList.toggle("is-playing");
+            row.querySelector(".play-state").textContent = playing ? "Playing" : "Paused";
+            state.plays += 1;
+            state.lastPlayed = trackId;
+            state.lastAction = "dblclick:" + trackId;
+            updateCounters();
+          });
+          row.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && event.target === row) {
+              row.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+            }
+          });
+          row.querySelector(".favorite").addEventListener("click", function (event) {
+            event.stopPropagation();
+            var button = event.currentTarget;
+            var pressed = button.getAttribute("aria-pressed") === "true";
+            button.setAttribute("aria-pressed", pressed ? "false" : "true");
+            state.favorites += 1;
+            state.lastAction = "favorite:" + trackId;
+            updateCounters();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

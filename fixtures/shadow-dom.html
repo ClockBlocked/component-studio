@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shadow DOM fixture · Component Studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 28px 16px 48px;
+        background: #f4f5fb;
+        color: #1b1d30;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .hint {
+        margin: 0;
+        color: #646a80;
+        font-size: 12.5px;
+      }
+      .hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .host-card {
+        padding: 16px;
+        border: 1px dashed #bcc2dd;
+        border-radius: 14px;
+        background: #fff;
+      }
+      .host-card > h2 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .host-card > p {
+        margin: 0 0 10px;
+        font-size: 12.5px;
+        color: #646a80;
+      }
+      .light-button {
+        padding: 9px 14px;
+        border: 1px solid #d6daea;
+        border-radius: 9px;
+        background: #fff;
+        color: #1b1d30;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .light-button:hover {
+        background: #f3f4fb;
+      }
+      .light-button:focus-visible {
+        outline: 2px solid #6d4cff;
+        outline-offset: 2px;
+      }
+      .status {
+        font-size: 12.5px;
+        color: #4c546c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Open and closed shadow roots</h1>
+        <p class="hint">
+          The first custom element exposes an open shadow root; the extension should identify the shadow host and boundary and inspect its content. The second
+          uses a closed shadow root, which page scripts and the extension cannot read. Closed roots must be reported as unavailable without bypassing browser
+          restrictions.
+        </p>
+      </header>
+
+      <section class="host-card">
+        <h2>Open shadow host</h2>
+        <p>Host: <code>&lt;open-card id="open-host"&gt;</code>. The shadow content is accessible via <code>element.shadowRoot</code>.</p>
+        <open-card id="open-host"></open-card>
+      </section>
+
+      <section class="host-card">
+        <h2>Closed shadow host</h2>
+        <p>Host: <code>&lt;closed-card id="closed-host"&gt;</code>. Its shadow root is closed; only the host box is inspectable.</p>
+        <closed-card id="closed-host"></closed-card>
+      </section>
+
+      <section class="host-card">
+        <h2>Light DOM control</h2>
+        <p>A normal light-DOM button for comparison. Clicks are counted on each element.</p>
+        <button type="button" class="light-button" id="light-button">Light DOM action</button>
+        <div class="status" id="shadow-status" role="status">No shadow action yet.</div>
+      </section>
+    </div>
+
+    <script>
+      window.__shadowFixture = { openClicks: 0, lightClicks: 0 };
+      document.getElementById("light-button").addEventListener("click", function () {
+        window.__shadowFixture.lightClicks += 1;
+        document.getElementById("shadow-status").textContent = "Light DOM clicked " + window.__shadowFixture.lightClicks + " time(s).";
+      });
+
+      class OpenCard extends HTMLElement {
+        constructor() {
+          super();
+          var root = this.attachShadow({ mode: "open" });
+          root.innerHTML =
+            "<style>" +
+            ".shadow-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #d9ddf0; border-radius: 14px; background: linear-gradient(145deg, #ffffff, #f4f2ff); font-family: 'Segoe UI', system-ui, sans-serif; color: #1b1d30; }" +
+            ".shadow-title { margin: 0; font-size: 15px; }" +
+            ".shadow-copy { margin: 0; font-size: 12.5px; color: #646a80; }" +
+            ".shadow-btn { align-self: flex-start; padding: 8px 13px; border: 1px solid #6d4cff; border-radius: 9px; background: #6d4cff; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; }" +
+            ".shadow-btn:hover { background: #5436e8; }" +
+            ".shadow-btn:focus-visible { outline: 2px solid #2f1f9a; outline-offset: 2px; }" +
+            "</style>" +
+            '<article class="shadow-card"><h3 class="shadow-title">Shadow content</h3><p class="shadow-copy">This markup and CSS live inside an open shadow root.</p><button type="button" class="shadow-btn" id="shadow-action">Shadow action</button></article>';
+          var button = root.getElementById("shadow-action");
+          var title = root.querySelector(".shadow-title");
+          button.addEventListener("click", function () {
+            window.__shadowFixture.openClicks += 1;
+            title.textContent = "Shadow clicked " + window.__shadowFixture.openClicks + " time(s)";
+          });
+        }
+      }
+      customElements.define("open-card", OpenCard);
+
+      class ClosedCard extends HTMLElement {
+        constructor() {
+          super();
+          var root = this.attachShadow({ mode: "closed" });
+          root.innerHTML =
+            "<style>.closed { padding: 12px; border: 1px solid #e0e3f0; border-radius: 10px; font: 13px 'Segoe UI', system-ui, sans-serif; color: #646a80; }</style><div class=\"closed\">Closed shadow content (not readable by the extension).</div>";
+        }
+      }
+      customElements.define("closed-card", ClosedCard);
+    </script>
+  </body>
+</html>

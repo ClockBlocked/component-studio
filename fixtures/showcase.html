@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component showcase fixture · Component Studio</title>
+    <style>
+      :root {
+        --brand: #4f46e5;
+        --brand-ink: #312e81;
+        --surface: #ffffff;
+        --line: #dfe3f2;
+        --muted: #5d647a;
+        --page: #f5f6fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--page);
+        color: #171a2b;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .page-title {
+        margin: 0;
+        font-size: 23px;
+        letter-spacing: -0.02em;
+      }
+      .fixture-hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .fixture-hint code {
+        background: #e8eaf5;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(25, 28, 70, 0.06);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        color: var(--brand-ink);
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 13px;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+      .nav-link {
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 8px;
+        color: #3d4258;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 550;
+        transition:
+          background-color 150ms ease,
+          color 150ms ease;
+      }
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        background: #eef0ff;
+        color: var(--brand-ink);
+        outline: none;
+      }
+      .nav-link[aria-current="page"] {
+        background: var(--brand);
+        color: #fff;
+      }
+      .nav-signin {
+        padding: 7px 13px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        color: #262a3f;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+      .nav-signin:hover {
+        border-color: #b9c0e8;
+        box-shadow: 0 2px 8px rgba(50, 60, 140, 0.12);
+      }
+      .nav-signin:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 8px 24px rgba(25, 28, 70, 0.06);
+      }
+      .card h2 {
+        margin: 0 0 4px;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+      }
+      .card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .card::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #e8f7ef;
+        color: #16704a;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          transform 120ms ease,
+          background-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+      }
+      .btn-primary:hover {
+        background: #4338ca;
+      }
+      .btn-secondary {
+        background: #fff;
+        color: #262a3f;
+        border-color: var(--line);
+      }
+      .btn-secondary:hover {
+        border-color: #b9c0e8;
+      }
+      .btn[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .feature-grid li {
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fafbff;
+        font-size: 12.5px;
+      }
+      .feature-grid strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 12.5px;
+      }
+
+      .form-card label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        font-weight: 650;
+        color: #3a3f56;
+      }
+      .form-card .field {
+        margin-bottom: 12px;
+      }
+      .form-card input,
+      .form-card select,
+      .form-card textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        color: #171a2b;
+        font: inherit;
+        font-size: 13px;
+      }
+      .form-card input:focus-visible,
+      .form-card select:focus-visible,
+      .form-card textarea:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 1px;
+        border-color: transparent;
+      }
+      .form-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .item-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .item-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13px;
+        background: #fafbff;
+      }
+      .item-list .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        color: var(--muted);
+        background: #fff;
+      }
+
+      .context-menu {
+        display: inline-flex;
+        flex-direction: column;
+        min-width: 190px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 10px 26px rgba(25, 28, 70, 0.12);
+      }
+      .context-menu button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 9px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #262a3f;
+        font: inherit;
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .context-menu button:hover,
+      .context-menu button:focus-visible {
+        background: #eef0ff;
+        outline: none;
+      }
+      .context-menu button[aria-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .context-menu kbd {
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 10.5px;
+        color: #6a7089;
+        background: #f1f2f8;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 5px;
+      }
+
+      .svg-demo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .svg-demo svg {
+        width: 42px;
+        height: 42px;
+      }
+      .fixture-note {
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .site-nav {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="page-title">Component showcase</h1>
+        <p class="fixture-hint">
+          Navigation, card, button, form, grid, menu, list item, and inline SVG in one controlled page. Pick any of them with the extension.
+        </p>
+      </header>
+
+      <nav class="site-nav" aria-label="Example site">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">CS</span><span>Canopy Studio</span></a>
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="#work" aria-current="page">Work</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#journal">Journal</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-signin" type="button" id="signin-btn">Sign in</button>
+      </nav>
+
+      <div class="layout">
+        <section class="card" id="feature-card" aria-labelledby="feature-title">
+          <span class="tag">Case study</span>
+          <h2 id="feature-title">Northwind booking flow</h2>
+          <p>A responsive card with a pseudo-element clear fix, inline SVG icon, and grid-based feature list.</p>
+          <div class="svg-demo">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Layered squares icon">
+              <rect x="6" y="6" width="24" height="24" rx="6" fill="#ede9fe" stroke="#4f46e5" stroke-width="2" />
+              <rect x="18" y="18" width="24" height="24" rx="6" fill="#c7d2fe" fill-opacity="0.8" stroke="#4338ca" stroke-width="2" />
+              <path d="M24 31l4 4 8-9" fill="none" stroke="#312e81" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <strong>48 × 48 inline SVG</strong>
+              <div style="font-size: 12px; color: #5d647a">SVG fills and strokes are part of the collected palette.</div>
+            </div>
+          </div>
+          <ul class="feature-grid">
+            <li><strong>Step 1</strong>Pick a venue</li>
+            <li><strong>Step 2</strong>Choose a time</li>
+            <li><strong>Step 3</strong>Confirm details</li>
+          </ul>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px">
+            <button type="button" class="btn btn-primary" id="book-btn">Book a demo</button>
+            <a class="btn btn-secondary" href="#details">View details</a>
+            <button type="button" class="btn btn-secondary" disabled>Sold out</button>
+          </div>
+        </section>
+
+        <section class="card form-card" aria-labelledby="form-title">
+          <h2 id="form-title">Request a call back</h2>
+          <p>Accessible labeled form fields. Submitting is prevented on this fixture.</p>
+          <form id="callback-form" novalidate>
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Ada Lovelace" required />
+            </div>
+            <div class="field">
+              <label for="work-email">Work email</label>
+              <input id="work-email" name="email" type="email" autocomplete="email" placeholder="ada@example.com" required />
+            </div>
+            <div class="field">
+              <label for="team-size">Team size</label>
+              <select id="team-size" name="teamSize">
+                <option value="1">Just me</option>
+                <option value="2-10" selected>2–10 people</option>
+                <option value="11-50">11–50 people</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">What should we discuss?</label>
+              <textarea id="message" name="message" rows="3" placeholder="A short note"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="form-submit">Request call back</button>
+              <span id="form-status" role="status" style="font-size: 12px; color: #5d647a"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="list-title">
+          <h2 id="list-title">Recent projects</h2>
+          <ul class="item-list">
+            <li><span>Glass Harbour playlist</span><span class="pill">Saved</span></li>
+            <li><span>Paper Lanterns cover</span><span class="pill">Shared</span></li>
+            <li><span>Copper Sky tour poster</span><span class="pill">Draft</span></li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="menu-title">
+          <h2 id="menu-title">Context menu</h2>
+          <p>A menu-like action list with keyboard focus styles and shortcuts.</p>
+          <div class="context-menu" role="menu" aria-labelledby="menu-title">
+            <button type="button" role="menuitem">Open project <kbd>Enter</kbd></button>
+            <button type="button" role="menuitem">Duplicate <kbd>Ctrl D</kbd></button>
+            <button type="button" role="menuitem">Export files <kbd>Ctrl E</kbd></button>
+            <button type="button" role="menuitem" aria-disabled="true">Archive (locked)</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="fixture-note">
+        The form script calls <code>preventDefault()</code> and updates the status label. <code>window.__showcaseFixture</code> exposes submit and sign-in
+        counters. This page is a fixture for inspecting diverse components — it is not part of the Studio product UI.
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        var state = { submits: 0, signins: 0 };
+        window.__showcaseFixture = state;
+        var form = document.getElementById("callback-form");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          state.submits += 1;
+          document.getElementById("form-status").textContent = "Thanks — request captured locally (" + state.submits + ").";
+        });
+        document.getElementById("signin-btn").addEventListener("click", function () {
+          state.signins += 1;
+        });
+      })();
+    </script>
+  </body>
+</html>

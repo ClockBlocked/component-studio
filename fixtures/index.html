@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component Studio fixtures</title>
+    <style>
+      :root {
+        --bg: #101019;
+        --panel: #191925;
+        --line: #2c2b3d;
+        --text: #efeff7;
+        --muted: #a3a2ba;
+        --accent: #a78bfa;
+        --accent-soft: #2a2147;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 36px 18px 56px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 27px;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 24px;
+        max-width: 660px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .lead code {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 5px;
+        color: var(--text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 12px;
+      }
+      a.card {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 15px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        color: inherit;
+        text-decoration: none;
+        transition:
+          border-color 140ms ease,
+          transform 140ms ease,
+          background-color 140ms ease;
+      }
+      a.card:hover,
+      a.card:focus-visible {
+        border-color: var(--accent);
+        background: #1f1d30;
+        transform: translateY(-1px);
+        outline: none;
+      }
+      a.card:focus-visible {
+        box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.35);
+      }
+      a.card strong {
+        font-size: 14.5px;
+      }
+      a.card span {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .badge {
+        align-self: flex-start;
+        margin-top: 4px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .steps {
+        margin-top: 28px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #14141f;
+      }
+      .steps h2 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .steps ol {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .steps code {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 5px;
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="eyebrow">Component Studio · local fixtures</p>
+      <h1>Practice pages with known results</h1>
+      <p class="lead">
+        These static pages are only for testing and practice. They are served by the local dev server at <code>/fixtures/</code>; the production workspace does
+        not include or link to them. Open one in Edge Canary, then start Component Studio.
+      </p>
+
+      <nav class="grid" aria-label="Fixture pages">
+        <a class="card" href="music-rows.html"
+          ><strong>Music rows</strong
+          ><span
+            >Three identical rows for the recurring scenario: second-row selection, gap 12→18, radius 8→16, accent color, long title at 390px, playback and
+            favorite checks.</span
+          ><span class="badge">Scenario</span></a
+        >
+        <a class="card" href="showcase.html"
+          ><strong>Component showcase</strong><span>Navigation bar, card, buttons, accessible form, feature grid, menu, list items, and inline SVG.</span
+          ><span class="badge">General</span></a
+        >
+        <a class="card" href="responsive-card.html"
+          ><strong>Responsive card</strong
+          ><span>Media query at 640px, container query, variables, pseudo-elements, grid, hover and focus states, reduced motion.</span
+          ><span class="badge">Responsive</span></a
+        >
+        <a class="card" href="states-form.html"
+          ><strong>States and animation</strong
+          ><span>hover, focus-visible, active, disabled, checked, focus-within, transitions, keyframes, shorthand and longhand motion.</span
+          ><span class="badge">States</span></a
+        >
+        <a class="card" href="shadow-dom.html"
+          ><strong>Shadow DOM</strong><span>Open shadow host to inspect and a closed shadow root that must be reported as unavailable.</span
+          ><span class="badge">Shadow</span></a
+        >
+        <a class="card" href="privacy.html"
+          ><strong>Privacy and sanitization</strong
+          ><span>Private values, password, inline handler, iframe, executable link, external image, and a pre-existing data-cs-node marker.</span
+          ><span class="badge">Security</span></a
+        >
+        <a class="card" href="large.html"
+          ><strong>Large catalog</strong><span>About 1,200 generated rows and thousands of elements for performance benchmarks.</span
+          ><span class="badge">Performance</span></a
+        >
+        <a class="card" href="tailwind-v3.html"
+          ><strong>Tailwind v3 component</strong
+          ><span>Product card with compiled Tailwind v3-style utilities: hover, focus, group, peer, dark, responsive, arbitrary width, ring, shadow.</span
+          ><span class="badge">Conversion</span></a
+        >
+        <a class="card" href="tailwind-v4.html"
+          ><strong>Tailwind v4 component</strong
+          ><span>Plan card with compiled v4-style CSS layers, @property, nested variants, @container, and dark rules.</span
+          ><span class="badge">Conversion</span></a
+        >
+        <a class="card" href="preline-dropdown.html"
+          ><strong>Preline-style dropdown</strong><span>Compiled utilities plus Preline-style open/closed state rules and local keyboard/focus script.</span
+          ><span class="badge">Conversion</span></a
+        >
+      </nav>
+
+      <section class="steps">
+        <h2>First round trip</h2>
+        <ol>
+          <li>
+            Start the dev server with <code>npm run dev:all</code> (or serve the fixtures with any static server), then open
+            <code>/fixtures/music-rows.html</code> in Edge Canary.
+          </li>
+          <li>Open Component Studio from the toolbar, pick the second music row, and change Gap or Radius.</li>
+          <li>Open Studio (dev workspace at <code>http://127.0.0.1:4173/component-studio/</code>), pair, and send the component.</li>
+          <li>Edit in either interface, compare, then export and reopen the demo file without the extension.</li>
+        </ol>
+      </section>
+    </div>
+  </body>
+</html>
